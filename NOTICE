@@ -1,0 +1,15 @@
+chirpstack-iotdb-connector
+
+This product is distributed under the Apache License, Version 2.0.
+
+This repository is an independent community integration for Apache IoTDB. It is
+not an official Apache IoTDB, Apache Software Foundation, Timecho, or ChirpStack
+project, and it is not affiliated with or endorsed by them.
+
+The connector uses the Apache IoTDB Rust client (apache/iotdb-client-rust),
+which is distributed under the Apache License, Version 2.0, and the ChirpStack
+API definition crates (chirpstack_api), which are distributed under the MIT
+License. No ChirpStack server code is included in this repository.
+
+Apache, Apache IoTDB, and the Apache feather are trademarks of the Apache
+Software Foundation. Other names may be trademarks of their respective owners.

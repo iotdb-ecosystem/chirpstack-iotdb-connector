@@ -1,0 +1,61 @@
+# Configuration for chirpstack-iotdb-connector.
+
+[logging]
+# Log level: trace, debug, info, warn or error.
+level = "info"
+# Emit JSON logs.
+json = false
+
+[redis]
+# Redis server URLs. Provide all seed nodes when cluster = true.
+servers = ["redis://127.0.0.1/"]
+# Set to true when the URLs point to a Redis Cluster.
+cluster = false
+# Key prefix used by ChirpStack for its Redis keys. The connector reads
+# {key_prefix}device:stream:event. Keep this equal to ChirpStack's
+# [redis] key_prefix value.
+key_prefix = ""
+# Consumer group and consumer name. Use a consumer group that is unique to
+# this sink so it does not compete with other integrations reading the stream.
+consumer_group = "integration_iotdb"
+consumer_name = "main"
+# XREADGROUP block duration (milliseconds).
+block_ms = 5000
+# Maximum number of stream entries read per call.
+batch_size = 200
+# How often pending entries of other consumers are checked (milliseconds).
+claim_interval_ms = 60000
+# Minimum idle time before a pending entry is claimed (milliseconds).
+claim_min_idle_ms = 60000
+# Reconnect backoff when Redis is unavailable (milliseconds).
+reconnect_initial_ms = 1000
+reconnect_max_ms = 30000
+
+[iotdb]
+# IoTDB node URLs (Thrift RPC port, default 6667).
+endpoints = ["127.0.0.1:6667"]
+username = "root"
+password = "root"
+# Table-model database. Created on startup when auto_create = true.
+database = "chirpstack"
+# Prefix of the written tables: {table_prefix}_uplink, {table_prefix}_status,
+# {table_prefix}_join, {table_prefix}_ack, {table_prefix}_txack,
+# {table_prefix}_log, {table_prefix}_location and {table_prefix}_frmpayload.
+table_prefix = "chirpstack"
+# Create the database and tables on startup.
+auto_create = true
+# Maximum number of rows per Tablet write.
+max_rows_per_tablet = 1000
+# Maximum number of pooled IoTDB sessions.
+max_connections = 2
+# Timestamp precision: "auto", "ms", "us" or "ns". With "auto", the server
+# precision is detected at startup.
+timestamp_precision = "auto"
+connect_timeout_ms = 10000
+query_timeout_ms = 60000
+# Must match the server setting dn_rpc_thrift_compression_enable.
+enable_rpc_compression = false
+# Retry backoff while IoTDB writes fail (milliseconds). The stream entry
+# remains pending until the write succeeds.
+retry_initial_ms = 500
+retry_max_ms = 30000
